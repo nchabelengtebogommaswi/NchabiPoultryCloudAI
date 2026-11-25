@@ -1,0 +1,16 @@
+
+.git/
+.github/
+
+build/
+cmake-build-*/
+
+.idea/
+.vscode/
+
+*.log
+
+.env
+.env.*
+
+data/
