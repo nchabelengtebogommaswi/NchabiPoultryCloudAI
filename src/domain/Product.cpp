@@ -43,4 +43,5 @@ void Product::displayProduct() const {
     std::cout << "Product Name: " << m_name << std::endl;
     std::cout << "Product Price: " << m_price << std::endl;
     std::cout << "Product Quantity: " << m_quantity << std::endl;
+    std::cout << std::endl;
 }

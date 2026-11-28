@@ -27,6 +27,8 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 # Useful for CLion and C++ tooling.
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Find the JSON library installed on Ubuntu.
+find_package(nlohmann_json 3.11 REQUIRED)
 
 # --------------------------------------------------
 # Application Executable
@@ -36,8 +38,12 @@ add_executable(
         src/main.cpp
         src/domain/Product.cpp
         include/domain/Product.h
-        src/main.cpp
         src/domain/Product.cpp
+        include/interfaces/IProductRepository.h
+        include/repositories/TextFileProductRepository.h
+        src/repositories/TextFileProductRepository.cpp
+        include/services/ProductService.h
+        src/services/ProductService.cpp
 )
 
 # --------------------------------------------------
@@ -47,6 +53,13 @@ target_include_directories(
         poultrycloud_ai
         PRIVATE
         ${PROJECT_SOURCE_DIR}/include
+)
+
+# Link the JSON library.
+target_link_libraries(
+        poultrycloud_ai
+        PRIVATE
+        nlohmann_json::nlohmann_json
 )
 
 # --------------------------------------------------
