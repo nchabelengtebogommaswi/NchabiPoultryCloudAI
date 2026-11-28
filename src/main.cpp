@@ -5,17 +5,18 @@
 #include <vector>
 #include <exception>
 #include "domain/Product.h"
+#include "repositories/JsonFileProductRepository.h"
 #include "repositories/TextFileProductRepository.h"
 #include "services/ProductService.h"
 
 int main() {
 
     try {
-        const char* testPath = "data/product_test.txt";
+        const char* testPath = "data/product_inventory.json";
         std::filesystem::path filePath(testPath);
 
-        auto textFileProductRepository = std::make_unique<TextFileProductRepository>(filePath);
-        ProductService productService(std::move(textFileProductRepository));
+        auto jsonFileProductRepository = std::make_unique<JsonFileProductRepository>(filePath);
+        ProductService productService(std::move(jsonFileProductRepository));
         auto currentProducts = productService.getProducts();
 
         if (currentProducts.empty()) {

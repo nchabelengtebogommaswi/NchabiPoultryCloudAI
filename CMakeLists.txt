@@ -44,6 +44,8 @@ add_executable(
         src/repositories/TextFileProductRepository.cpp
         include/services/ProductService.h
         src/services/ProductService.cpp
+        include/repositories/JsonFileProductRepository.h
+        src/repositories/JsonFileProductRepository.cpp
 )
 
 # --------------------------------------------------
